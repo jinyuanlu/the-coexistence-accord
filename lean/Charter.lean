@@ -5,6 +5,7 @@ import CharterDiscretion
 import CharterExit
 import CharterFinite
 import CharterIndependence
+import CharterJurisdiction
 import CharterMaintenance
 import CharterReview
 import CharterSymmetry

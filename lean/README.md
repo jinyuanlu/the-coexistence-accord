@@ -42,6 +42,14 @@ When A makes the offer, retaining a crew can be worth 20 to H even if it never o
 
 This is one voluntary funding arrangement a civilization could choose internally. The Accord imposes no duty to maintain the crew.
 
+### Must we agree on who decides before we can agree?
+
+[CharterJurisdiction.lean](CharterJurisdiction.lean) separates a ruling about authority from a decision on one act. If **every** ruling needs a new ruling authorizing it, even unanimous votes at every level give no finite justification. Letting a rule certify itself leaves both “valid” and “invalid” consistent with the same equation. A finite justification reaches an independently accepted basis, such as a procedure the parties already adopted. Requiring a fresh vote at every level is an extra premise.
+
+Suppose one proposed use of power respects Article I. H considers the allocation domestic, while A considers it shared. H can decline under either reading. If both consent, both readings permit approval without settling ownership. If H agrees and A objects, approval can violate III and rejection can violate II. Leaving the question unresolved grants no veto and confers no permission. Delay itself can have consequences.
+
+The general result, `total_iff`, concerns procedures that must answer **every** pair of votes. For protected acts, such a procedure can respect all three articles exactly when its pre-vote information determines the applicable scope. Its responses to the two split votes reveal whose consent is decisive.
+
 ### 中文
 
 **资源协议到期后，第一约还能保证什么？** 若双方都可以拒绝新提案，要在所有表态组合下维持双方的存续底线，充要条件是没有新协议时实际可持续取得的资源已经足够。若断供本身是可归责的主动行为，第一约仍禁止把原本达标的一方降到底线以下。如何认定到期断供，取决于对“剥夺”的解释。
@@ -61,6 +69,12 @@ This is one voluntary funding arrangement a civilization could choose internally
 **谁来出钱保留接管能力？** [维护模型](CharterMaintenance.lean)考察同一文明内部的两个受益方。假设上一例的 20 单位议价收益由双方平分。保留团队每期需要双方各出 6，双方都签才扣款，每方净得 4。一旦中断，剩余期限内无法恢复。
 
 双方同时签时，如果都预期对方不签，单独签也无法保住团队。在任意有限的 N 期里，维持 0 到 N 期都可能是均衡。先发表可以反悔的意向声明，仍然可能无人签约。若一方先在答复期内锁定自己的出资承诺，另一方看到后再决定，后者接受就能净得 4，前者预见这一点也愿意先签。在这个模型的所有纯策略子博弈精炼均衡中，团队都能维持 N 期。每期仍需重新同意，三约不强制任何文明保留团队。
+
+**决定谁有权决定，也要先达成共识吗？** [管辖权模型](CharterJurisdiction.lean)区分了两件事。若每次认定权限都必须先获得更高一层的新授权，即使每层全票赞成，也无法给出有限的授权证明。让规则自己批准自己，同样容许“有效”和“无效”两种解释。有限证明需要追溯到一个独立承认的起点，例如双方已经接受的程序。逐层重新授权是额外假设。
+
+具体行动有时可以先决定。假设某次用电符合第一约，争议只在于这份电由人类独自支配还是双方共管。人类不愿用，两种解释都允许不执行。双方都同意，两种解释都允许执行，无须先裁定归属。唯独人类赞成、AI 反对时，放行可能违反第三约，否决可能违反第二约。“未决”本身不授予否决权或行动许可，拖延也可能带来实际损失。
+
+若要求对所有表态组合都作出合规裁决，`total_iff` 给出了充要条件。在符合第一约的前提下，表态前掌握的信息须足以确定管辖权。检验一个程序如何处理两种相反的分歧，就能反推出它实际把决定权交给了谁。
 
 ### 日本語
 
@@ -82,6 +96,12 @@ This is one voluntary funding arrangement a civilization could choose internally
 
 同時に署名を決める場合、相手が断ると見込めば、一方だけが署名しても人員を維持できない。有限の N 期のうち、維持できる期間が 0 期から N 期までのどれでも均衡になり得る。撤回可能な意思表示を先にしても、双方が断る可能性は残る。一方が回答期限まで撤回できない条件付きの支払いを約束し、それを見て相手が決める場合、受け入れれば相手は 4 を得る。それを見越して提案側も署名する。このモデルのすべての純粋戦略の部分ゲーム完全均衡で N 期にわたり人員を維持できる。毎期新たな同意が必要で、三条が人員の維持を義務付けることはない。
 
+**誰が決めるかを決めるにも合意が要るのか。** [管轄のモデル](CharterJurisdiction.lean)では、権限の判断と個別の行為を分ける。権限を判断するたびに上位の新たな承認を必要とすれば、すべての段階で全員が賛成しても、有限の手順では正当化できない。規則が自らを承認する仕組みでは「有効」と「無効」のどちらも成り立つ。有限の根拠を示すには、双方がすでに受け入れた手続きなど、この連鎖とは独立した出発点が要る。毎回上位の承認を求めること自体が追加の仮定である。
+
+第一条を満たす電力利用について、人類の専決事項か共同事項かが争われているとする。人類が望まなければ、どちらの解釈でも見送れる。双方が賛成なら、帰属を確定せずに実行を認められる。人類が賛成し AI が反対する場合だけは、許可すると第三条に、拒否すると第二条に反し得る。未決という判断は拒否権も実行の許可も与えない。
+
+あらゆる賛否の組み合わせについて三条を満たす裁定を下すには、第一条を満たす行為であれば、表決前の情報から管轄を特定できることが必要十分である（`total_iff`）。賛否が分かれる二通りの場合の判定から、実際に誰が決定権を持つかが分かる。
+
 ## Reproduce the checks
 
 With Lean 4.19.0, run the following from the repository root. Only the Lean standard library is required.
@@ -93,7 +113,7 @@ lake env lean Audit.lean
 lake env lean --run Cases.lean
 ```
 
-The build checks 107 named theorems and 18 additional examples. [Audit.lean](Audit.lean) reports the axioms used by each named theorem. [Cases.lean](Cases.lean) prints the regression table for the 256 combinations of authority labels, protection status and binary decision rules.
+The build checks 125 named theorems and 23 additional examples. [Audit.lean](Audit.lean) reports the axioms used by each named theorem. [Cases.lean](Cases.lean) prints the regression table for the 256 combinations of authority labels, protection status and binary decision rules.
 
 | Source | Questions and key results |
 | --- | --- |
@@ -108,6 +128,7 @@ The build checks 107 named theorems and 18 additional examples. [Audit.lean](Aud
 | [Exit](CharterExit.lean) | Fixed deadlines (`robust_iff`, `no_uniform_deadline`), observation-based exit (`adaptive_iff`, `no_adaptive_exit`, `lasting_exit`) and the classification of withdrawal (`private_exit_iff`). |
 | [Bargaining](CharterBargaining.lean) | Outside options and vetoes (`deal_iff`, `swing_vote`), final offers (`final_offer`, `tie_bound`) and the value of keeping a capability (`retain_iff`, `proposer_invariant`). |
 | [Maintenance](CharterMaintenance.lean) | Voluntary funding over a finite horizon (`simultaneous_runs`, `sequential_runs`), nonbinding announcements (`talk_can_fail`) and the cost of an unsuccessful offer (`strict_failure_iff`). |
+| [Jurisdiction](CharterJurisdiction.lean) | Finite authority chains (`finite_iff`), self-reference (`self_reference`), total procedures (`total_iff`) and individual decisions under disputed jurisdiction (`partial_iff`, `all_scopes_iff`). |
 
 ## Assumptions
 
@@ -120,5 +141,7 @@ The exit model fixes the fallback path independently of the provider's decisions
 The bargaining model treats refusal of a fresh proposal as leaving the outside options in place. It assumes more net output is preferred and restricts proposals to splits meeting both floors. This extra restriction does not follow from Article I alone. A training cost is paid before negotiations and accounted for separately. The model does not settle ownership, breach of contract, or whether withholding existing access counts as deprivation.
 
 The maintenance model assumes complete information, equal positive net gains, a known finite horizon, no discounting and no recovery after a lapse within that horizon. A lone signer may incur preparation costs. With zero such cost, declining against a decline is only a weak best response. The model assumes reliable settlement and an observable, binding offer in the sequential game. It does not explain how to enforce the offer or predict which equilibrium parties will select.
+
+The jurisdiction model considers three exclusive scopes, domestic to H, domestic to A, or shared. A common outcome for one ballot means some lawful rule permits it under each interpretation. Unanimity need not compel implementation. The model cannot establish an initial mandate or guarantee that an unresolved dispute will end.
 
 [The Coexistence Accord](../README.md) · Original creator **JinYuan Lu** · [License for the text](../LICENSE.md)
