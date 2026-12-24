@@ -12,7 +12,7 @@ The Coexistence Accord is a proposed constitution for a future in which human an
 
 **[Why these three principles?](WHY.md)** Start from the goal of coexistence, remove one article at a time, and ask where a constitution should stop.
 
-[Check the proofs in Lean 4](lean/README.md) · [What happens when an agreement expires?](lean/CharterContinuity.lean)
+[Findings and open questions](PROGRESS.md) · [Check the proofs in Lean 4](lean/README.md) · [What happens when an agreement expires?](lean/CharterContinuity.lean)
 
 ---
 

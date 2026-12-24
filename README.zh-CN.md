@@ -12,7 +12,7 @@
 
 **[为什么是这三条？](WHY.zh-CN.md)** 少一条会失去什么？为什么不再加一条？
 
-[Lean 4 形式化验证](lean/README.md#中文) · [资源协议到期后的存续条件](lean/CharterContinuity.lean)
+[验证进展与未决问题](PROGRESS.zh-CN.md) · [Lean 4 形式化验证](lean/README.md#中文) · [资源协议到期后的存续条件](lean/CharterContinuity.lean)
 
 ---
 

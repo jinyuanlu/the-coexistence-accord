@@ -12,7 +12,7 @@
 
 **[なぜ、この三つの原則なのか](WHY.ja.md)**　共存の前提に立ち戻り、一条ずつ除くと何が失われるのか、なぜ三条で止めるのかを考える。
 
-[Lean 4 による形式検証](lean/README.md#日本語) · [資源協定の満了後の存続条件](lean/CharterContinuity.lean)
+[検証状況と残る問い](PROGRESS.ja.md) · [Lean 4 による形式検証](lean/README.md#日本語) · [資源協定の満了後の存続条件](lean/CharterContinuity.lean)
 
 ---
 
