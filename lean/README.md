@@ -12,17 +12,37 @@ In [CharterContinuity.lean](CharterContinuity.lean), `guaranteed_iff` proves a s
 
 Suppose 100 units are available per period and each party needs 35. The last allocation was 50/50. Without renewal the flows are 50/20. There are 30 unassigned units, but only 15 more are needed on the second side. A previously authorized, reliable supply of those 15 would cover the gap. It is an ongoing commitment. A one-time reserve of 150 covers exactly ten periods of this deficit. No commitment follows from the mere presence of spare capacity.
 
+### Can a transition period make exit safe?
+
+[CharterExit.lean](CharterExit.lean) assumes the service can cover the gap while it runs. If the provider may stop permanently at period D, both floors are guaranteed exactly when the fallback alone covers every period from D onward. A permanent gap of 15 requires service every period. This says nothing about who owes that service.
+
+Even if every path eventually recovers, recovery can come one period after any fixed deadline. Waiting for evidence has a limit too. Two paths can look identical through the day of exit, then one falls short for just one period. A rule based only on observed flows can guarantee both safety and eventual exit exactly when every admissible path eventually shows a finite history that rules out all unsafe continuations allowed by the model. If sufficiency always persists once achieved and is eventually reached, the first sufficient period works.
+
+If stopping is classified as both a unilateral internal choice and an attributable loss, `private_exit_iff` rules out a lawful decision rule when stopping drops a party below its floor. The proof leaves that classification open.
+
 ### 中文
 
 **资源协议到期后，第一约还能保证什么？** 若双方都可以拒绝新提案，要在所有表态组合下维持双方的存续底线，充要条件是没有新协议时实际可持续取得的资源已经足够。若断供本身是可归责的主动行为，第一约仍禁止把原本达标的一方降到底线以下。如何认定到期断供，取决于对“剥夺”的解释。
 
 每期总量 100，双方各需 35。原来各得 50，到期后只能分别取得 50 和 20。闲置的 30 不自动产生取得资源的权利。若双方事先授权从中持续补足 15，便能填平缺口。这是一项持续承诺。若只有一次性储备 150，就只能补足十期。模型只检验这些条件的后果，未增订条款。
 
+**过渡期能保证安全退出吗？** [退出模型](CharterExit.lean)假设原服务只要继续就能补足缺口。若供给方从第 D 期起可永久退出，双方始终达标的充要条件是从第 D 期起，每一期都能靠其余来源达标。若每期都缺 15，就每期都需要补足。这个事实本身不能决定谁负有供给义务。
+
+即便每条路径最终都能自给，自给时间仍可能比任何预定期限晚一期。改为观察达标后再退出，也可能遇到两条截至当天完全相同的路径，其中一条恰好在次期短缺一次。只凭供给记录，想同时保证安全和最终退出，充要条件是每条允许的路径迟早都会出现一段有限记录，足以排除模型允许的所有不安全后续。如果最终一定达标且达标后不会再跌破底线，首次达标就可以退出。
+
+若把停止服务同时认定为供给方可以单独决定的内部事务，以及可归责的剥夺行为，那么只要停供会让一方跌破底线，就没有决策规则能同时满足三约（`private_exit_iff`）。如何认定停供，仍是解释上的选择。
+
 ### 日本語
 
 **資源協定の期限が切れたら、第一条は何を保証できるか。** どちらも新しい提案を拒否できる場合、どのような意思表示の組み合わせでも双方の存続条件を満たせるのは、新たな合意がなくても得られる供給だけで双方の必要量をまかなえる場合に限り、その場合には必ず満たせる。供給の停止自体が一方の意思による行為なら、それまで満たしていた相手の存続条件を奪うことは第一条で禁じられる。契約の満了をどう扱うかは「奪う」の解釈にかかっている。
 
 毎期の総量が 100、双方の必要量が各 35 とする。従来は各 50 を得ていたが、満了後には 50 と 20 しか得られない。未配分の 30 があっても、使用権が自動的に発生するわけではない。毎期 15 を補う事前の合意と確実な供給があれば不足を埋められる。これは継続的な約束である。一度限りの備蓄 150 では十期分しか補えない。ここで検討したのはモデルの仮定であり、条文に変更はない。
+
+**移行期間を設ければ安全に撤退できるか。** [撤退モデル](CharterExit.lean)では、サービスを続ければ不足を補えると仮定する。供給側が第 D 期以降いつでも永久に撤退できる場合、双方の存続を保証するための必要十分条件は、第 D 期以降のすべての期に、ほかの供給源だけで双方の必要量を満たせることだ。毎期 15 足りなければ毎期補う必要がある。それだけでは誰が供給義務を負うかは決まらない。
+
+どの経路でもいずれ自給できるとしても、あらかじめ決めた期限より一期遅れる可能性がある。撤退当日まで供給実績が同じでも、一方の経路でだけ翌期に一度不足するかもしれない。供給実績だけに基づく判断で安全と将来の撤退をともに保証できる必要十分条件は、どの経路でもいつか、それまでの記録からモデル上あり得る危険な展開をすべて排除できることだ。いずれ必要量を満たし、その後は決して下回らないなら、初めて満たした時点で撤退できる。
+
+供給停止を、供給側が単独で決められる内政上の選択と、供給側に責任を帰せる行為の両方に分類する場合、停止によって一方が必要量を下回ると、三条すべてを満たす決定規則は存在しない（`private_exit_iff`）。この分類自体は解釈に委ねられる。
 
 ## Reproduce the checks
 
@@ -35,7 +55,7 @@ lake env lean Audit.lean
 lake env lean --run Cases.lean
 ```
 
-The build checks 65 named theorems and nine additional examples. [Audit.lean](Audit.lean) reports the axioms used by each named theorem. [Cases.lean](Cases.lean) prints the regression table for the 256 combinations of authority labels, protection status and binary decision rules.
+The build checks 79 named theorems and 12 additional examples. [Audit.lean](Audit.lean) reports the axioms used by each named theorem. [Cases.lean](Cases.lean) prints the regression table for the 256 combinations of authority labels, protection status and binary decision rules.
 
 | Source | Questions and key results |
 | --- | --- |
@@ -47,11 +67,14 @@ The build checks 65 named theorems and nine additional examples. [Audit.lean](Au
 | [Time](CharterTime.lean) | Current-period protection can destroy a feasible future. `extension_iff` characterizes when a safe continuation exists. |
 | [Review](CharterReview.lean) | A fixed review date cannot guarantee resources for the next period. The amendment procedure is a candidate rule. |
 | [Continuity](CharterContinuity.lean) | No-deal flows, controlled cutoffs, the least standing supplement and the limits of a finite reserve. |
+| [Exit](CharterExit.lean) | Fixed deadlines (`robust_iff`, `no_uniform_deadline`), observation-based exit (`adaptive_iff`, `no_adaptive_exit`, `lasting_exit`) and the classification of withdrawal (`private_exit_iff`). |
 
 ## Assumptions
 
 The model has two parties, one divisible resource measured in whole units, fixed thresholds and authentic votes on the same proposal. Internal sovereignty means the owner's decision controls a purely internal choice. Article I is read as a non-waivable constraint on attributable losses. A fresh joint allocation requires both parties' consent. The classification of an act and the identities of affected parties are inputs.
 
 The time model uses finite stock without replenishment. The continuity model distinguishes recurrent supply from a one-time reserve. It assumes the specified flows are physically delivered. It cannot establish whether a source is reliable, who owns a resource, or whether the parties will agree.
+
+The exit model fixes the fallback path independently of the provider's decisions. The service adds a nonnegative flow. Observations include the current fallback. Any future help must be modeled explicitly. The criterion for an adaptive rule concerns logical existence and makes no claim that every such rule can be computed.
 
 [The Coexistence Accord](../README.md) · Original creator **JinYuan Lu** · [License for the text](../LICENSE.md)

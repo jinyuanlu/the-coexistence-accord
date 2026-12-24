@@ -4,4 +4,4 @@ defaultTargets = ["Charter"]
 
 [[lean_lib]]
 name = "Charter"
-roots = ["Charter", "CharterContinuity", "CharterCore", "CharterDiscretion", "CharterFinite", "CharterIndependence", "CharterReview", "CharterSymmetry", "CharterTime"]
+roots = ["Charter", "CharterContinuity", "CharterCore", "CharterDiscretion", "CharterExit", "CharterFinite", "CharterIndependence", "CharterReview", "CharterSymmetry", "CharterTime"]
