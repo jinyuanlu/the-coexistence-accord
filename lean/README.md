@@ -33,6 +33,15 @@ The last offer matters. With complete information, one final offer, and acceptan
 
 When A makes the offer, retaining a crew can be worth 20 to H even if it never operates the plant. When H makes the offer, the same capability adds nothing to H's share in this example. With at least one spare unit, even a responder who rejects ties can be won over for at most one extra unit. The articles do not assign the last offer to either party.
 
+### Who will pay to keep the crew?
+
+[CharterMaintenance.lean](CharterMaintenance.lean) looks inside one civilization. Two beneficiaries each gain 10 from the crew's 20-unit bargaining advantage. Each would pay 6 to keep it for one period. Both must agree for the payments to go through. Each gains 4 net when they agree.
+
+* **Simultaneous signatures.** If each expects the other to decline, neither can secure the benefit alone. In a horizon of N periods, any number of funded periods from zero to N can occur in a pure subgame-perfect equilibrium. An announcement that leaves both free to reconsider cannot rule out immediate failure.
+* **A binding conditional offer.** One beneficiary commits its share for a response window. The other sees the offer before deciding. Accepting earns 4 now and preserves the option to continue. Knowing this, the first party offers. All N periods are funded in every pure subgame-perfect equilibrium of this game. Each new period still requires fresh consent.
+
+This is one voluntary funding arrangement a civilization could choose internally. The Accord imposes no duty to maintain the crew.
+
 ### 中文
 
 **资源协议到期后，第一约还能保证什么？** 若双方都可以拒绝新提案，要在所有表态组合下维持双方的存续底线，充要条件是没有新协议时实际可持续取得的资源已经足够。若断供本身是可归责的主动行为，第一约仍禁止把原本达标的一方降到底线以下。如何认定到期断供，取决于对“剥夺”的解释。
@@ -48,6 +57,10 @@ When A makes the offer, retaining a crew can be worth 20 to H even if it never o
 **失去技能会改变否决权的价值吗？** [议价模型](CharterBargaining.lean)中，合作发电可得 100，双方各需 35。谈不拢时，AI 可得 20，人类可从别处获得 40。若保留了能及时接管的团队，人类还可选择自行运营，净得 60。面对同一个五五分方案，保留团队的人类会拒绝，失去团队的人类会接受。两种情况下都有权拒绝。
 
 若双方知情，只能提出一次最终报价，收益相同时接受，AI 报价时，人类保留团队可分得 60，失去团队只能分得 40。哪怕团队从未上岗，保留它也能多得 20。若由人类报价，两种情况下人类都分得 65。三约没有规定谁掌握最终报价权。以上讨论只涉及对新合作的否决，既有义务和主动破坏另行判断。
+
+**谁来出钱保留接管能力？** [维护模型](CharterMaintenance.lean)考察同一文明内部的两个受益方。假设上一例的 20 单位议价收益由双方平分。保留团队每期需要双方各出 6，双方都签才扣款，每方净得 4。一旦中断，剩余期限内无法恢复。
+
+双方同时签时，如果都预期对方不签，单独签也无法保住团队。在任意有限的 N 期里，维持 0 到 N 期都可能是均衡。先发表可以反悔的意向声明，仍然可能无人签约。若一方先在答复期内锁定自己的出资承诺，另一方看到后再决定，后者接受就能净得 4，前者预见这一点也愿意先签。在这个模型的所有纯策略子博弈精炼均衡中，团队都能维持 N 期。每期仍需重新同意，三约不强制任何文明保留团队。
 
 ### 日本語
 
@@ -65,6 +78,10 @@ When A makes the offer, retaining a crew can be worth 20 to H even if it never o
 
 双方が条件をすべて把握し、提示は一度限りで、同じ利益なら受け入れるとする。AI が条件を提示する場合、人類の取り分は人員がいれば 60、いなければ 40 になる。一度も出動しなくても人員を確保する価値は 20 ある。人類が提示する場合はどちらも 65 になる。三条はどちらが最終提案を行うかを定めていない。ここで扱うのは新たな協力を断る場合に限る。
 
+**運転を引き継げる人員を誰が維持するのか。** [維持費のモデル](CharterMaintenance.lean)では、同じ文明の中で二者が交渉上の利益 20 を等分する。毎期それぞれ 6 を負担し、双方が署名した場合だけ決済する。各自の純利益は 4 となる。いったん途絶えると残りの期間は能力を回復できないと仮定する。
+
+同時に署名を決める場合、相手が断ると見込めば、一方だけが署名しても人員を維持できない。有限の N 期のうち、維持できる期間が 0 期から N 期までのどれでも均衡になり得る。撤回可能な意思表示を先にしても、双方が断る可能性は残る。一方が回答期限まで撤回できない条件付きの支払いを約束し、それを見て相手が決める場合、受け入れれば相手は 4 を得る。それを見越して提案側も署名する。このモデルのすべての純粋戦略の部分ゲーム完全均衡で N 期にわたり人員を維持できる。毎期新たな同意が必要で、三条が人員の維持を義務付けることはない。
+
 ## Reproduce the checks
 
 With Lean 4.19.0, run the following from the repository root. Only the Lean standard library is required.
@@ -76,7 +93,7 @@ lake env lean Audit.lean
 lake env lean --run Cases.lean
 ```
 
-The build checks 94 named theorems and 15 additional examples. [Audit.lean](Audit.lean) reports the axioms used by each named theorem. [Cases.lean](Cases.lean) prints the regression table for the 256 combinations of authority labels, protection status and binary decision rules.
+The build checks 107 named theorems and 18 additional examples. [Audit.lean](Audit.lean) reports the axioms used by each named theorem. [Cases.lean](Cases.lean) prints the regression table for the 256 combinations of authority labels, protection status and binary decision rules.
 
 | Source | Questions and key results |
 | --- | --- |
@@ -90,6 +107,7 @@ The build checks 94 named theorems and 15 additional examples. [Audit.lean](Audi
 | [Continuity](CharterContinuity.lean) | No-deal flows, controlled cutoffs, the least standing supplement and the limits of a finite reserve. |
 | [Exit](CharterExit.lean) | Fixed deadlines (`robust_iff`, `no_uniform_deadline`), observation-based exit (`adaptive_iff`, `no_adaptive_exit`, `lasting_exit`) and the classification of withdrawal (`private_exit_iff`). |
 | [Bargaining](CharterBargaining.lean) | Outside options and vetoes (`deal_iff`, `swing_vote`), final offers (`final_offer`, `tie_bound`) and the value of keeping a capability (`retain_iff`, `proposer_invariant`). |
+| [Maintenance](CharterMaintenance.lean) | Voluntary funding over a finite horizon (`simultaneous_runs`, `sequential_runs`), nonbinding announcements (`talk_can_fail`) and the cost of an unsuccessful offer (`strict_failure_iff`). |
 
 ## Assumptions
 
@@ -100,5 +118,7 @@ The time model uses finite stock without replenishment. The continuity model dis
 The exit model fixes the fallback path independently of the provider's decisions. The service adds a nonnegative flow. Observations include the current fallback. Any future help must be modeled explicitly. The criterion for an adaptive rule concerns logical existence and makes no claim that every such rule can be computed.
 
 The bargaining model treats refusal of a fresh proposal as leaving the outside options in place. It assumes more net output is preferred and restricts proposals to splits meeting both floors. This extra restriction does not follow from Article I alone. A training cost is paid before negotiations and accounted for separately. The model does not settle ownership, breach of contract, or whether withholding existing access counts as deprivation.
+
+The maintenance model assumes complete information, equal positive net gains, a known finite horizon, no discounting and no recovery after a lapse within that horizon. A lone signer may incur preparation costs. With zero such cost, declining against a decline is only a weak best response. The model assumes reliable settlement and an observable, binding offer in the sequential game. It does not explain how to enforce the offer or predict which equilibrium parties will select.
 
 [The Coexistence Accord](../README.md) · Original creator **JinYuan Lu** · [License for the text](../LICENSE.md)
