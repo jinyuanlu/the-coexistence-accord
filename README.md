@@ -10,6 +10,8 @@ The Coexistence Accord is a proposed constitution for a future in which human an
 >
 > Under the Accord, neither side may cut off the power the other needs to survive. Each decides how to use its own share. How to divide the remaining power is for the two to negotiate.
 
+**[Why these three principles?](WHY.md)** Start from the goal of coexistence, remove one article at a time, and ask where a constitution should stop.
+
 ---
 
 Original creator **JinYuan Lu** · 24 December 2026
