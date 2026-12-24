@@ -1,0 +1,7 @@
+name = "Accord"
+version = "0.1.0"
+defaultTargets = ["Charter"]
+
+[[lean_lib]]
+name = "Charter"
+roots = ["Charter", "CharterContinuity", "CharterCore", "CharterDiscretion", "CharterFinite", "CharterIndependence", "CharterReview", "CharterSymmetry", "CharterTime"]
