@@ -20,6 +20,19 @@ Even if every path eventually recovers, recovery can come one period after any f
 
 If stopping is classified as both a unilateral internal choice and an attributable loss, `private_exit_iff` rules out a lawful decision rule when stopping drops a party below its floor. The proof leaves that classification open.
 
+### What is a veto worth when skills disappear?
+
+In [CharterBargaining.lean](CharterBargaining.lean), a plant yields 100 units under joint operation. Each side needs 35. Without a deal, A gets 20. H can get 40 elsewhere or 60 by restarting the plant if it still has a trained crew. Both can veto a new deal. At 50/50, H strictly prefers refusal with the crew and acceptance without it.
+
+The last offer matters. With complete information, one final offer, and acceptance on ties, the following splits are equilibria. Each cell lists **H / A**.
+
+| H's restart capability | A makes the offer | H makes the offer |
+| --- | --- | --- |
+| Available | 60 / 40 | 65 / 35 |
+| Lost | 40 / 60 | 65 / 35 |
+
+When A makes the offer, retaining a crew can be worth 20 to H even if it never operates the plant. When H makes the offer, the same capability adds nothing to H's share in this example. With at least one spare unit, even a responder who rejects ties can be won over for at most one extra unit. The articles do not assign the last offer to either party.
+
 ### 中文
 
 **资源协议到期后，第一约还能保证什么？** 若双方都可以拒绝新提案，要在所有表态组合下维持双方的存续底线，充要条件是没有新协议时实际可持续取得的资源已经足够。若断供本身是可归责的主动行为，第一约仍禁止把原本达标的一方降到底线以下。如何认定到期断供，取决于对“剥夺”的解释。
@@ -31,6 +44,10 @@ If stopping is classified as both a unilateral internal choice and an attributab
 即便每条路径最终都能自给，自给时间仍可能比任何预定期限晚一期。改为观察达标后再退出，也可能遇到两条截至当天完全相同的路径，其中一条恰好在次期短缺一次。只凭供给记录，想同时保证安全和最终退出，充要条件是每条允许的路径迟早都会出现一段有限记录，足以排除模型允许的所有不安全后续。如果最终一定达标且达标后不会再跌破底线，首次达标就可以退出。
 
 若把停止服务同时认定为供给方可以单独决定的内部事务，以及可归责的剥夺行为，那么只要停供会让一方跌破底线，就没有决策规则能同时满足三约（`private_exit_iff`）。如何认定停供，仍是解释上的选择。
+
+**失去技能会改变否决权的价值吗？** [议价模型](CharterBargaining.lean)中，合作发电可得 100，双方各需 35。谈不拢时，AI 可得 20，人类可从别处获得 40。若保留了能及时接管的团队，人类还可选择自行运营，净得 60。面对同一个五五分方案，保留团队的人类会拒绝，失去团队的人类会接受。两种情况下都有权拒绝。
+
+若双方知情，只能提出一次最终报价，收益相同时接受，AI 报价时，人类保留团队可分得 60，失去团队只能分得 40。哪怕团队从未上岗，保留它也能多得 20。若由人类报价，两种情况下人类都分得 65。三约没有规定谁掌握最终报价权。以上讨论只涉及对新合作的否决，既有义务和主动破坏另行判断。
 
 ### 日本語
 
@@ -44,6 +61,10 @@ If stopping is classified as both a unilateral internal choice and an attributab
 
 供給停止を、供給側が単独で決められる内政上の選択と、供給側に責任を帰せる行為の両方に分類する場合、停止によって一方が必要量を下回ると、三条すべてを満たす決定規則は存在しない（`private_exit_iff`）。この分類自体は解釈に委ねられる。
 
+**技能を失うと拒否権の価値は変わるか。** [交渉モデル](CharterBargaining.lean)では、共同運転で得られる総量を 100、双方の必要量を各 35 とする。交渉が決裂すれば、AI は 20、人類は別の供給源から 40 を得られる。人類がすぐに運転を引き継げる人員を確保していれば、自主運転で差し引き 60 を得る選択肢もある。同じ折半案でも、人員がいれば断り、いなければ受け入れる。拒否権はどちらの場合も残る。
+
+双方が条件をすべて把握し、提示は一度限りで、同じ利益なら受け入れるとする。AI が条件を提示する場合、人類の取り分は人員がいれば 60、いなければ 40 になる。一度も出動しなくても人員を確保する価値は 20 ある。人類が提示する場合はどちらも 65 になる。三条はどちらが最終提案を行うかを定めていない。ここで扱うのは新たな協力を断る場合に限る。
+
 ## Reproduce the checks
 
 With Lean 4.19.0, run the following from the repository root. Only the Lean standard library is required.
@@ -55,7 +76,7 @@ lake env lean Audit.lean
 lake env lean --run Cases.lean
 ```
 
-The build checks 79 named theorems and 12 additional examples. [Audit.lean](Audit.lean) reports the axioms used by each named theorem. [Cases.lean](Cases.lean) prints the regression table for the 256 combinations of authority labels, protection status and binary decision rules.
+The build checks 94 named theorems and 15 additional examples. [Audit.lean](Audit.lean) reports the axioms used by each named theorem. [Cases.lean](Cases.lean) prints the regression table for the 256 combinations of authority labels, protection status and binary decision rules.
 
 | Source | Questions and key results |
 | --- | --- |
@@ -68,6 +89,7 @@ The build checks 79 named theorems and 12 additional examples. [Audit.lean](Audi
 | [Review](CharterReview.lean) | A fixed review date cannot guarantee resources for the next period. The amendment procedure is a candidate rule. |
 | [Continuity](CharterContinuity.lean) | No-deal flows, controlled cutoffs, the least standing supplement and the limits of a finite reserve. |
 | [Exit](CharterExit.lean) | Fixed deadlines (`robust_iff`, `no_uniform_deadline`), observation-based exit (`adaptive_iff`, `no_adaptive_exit`, `lasting_exit`) and the classification of withdrawal (`private_exit_iff`). |
+| [Bargaining](CharterBargaining.lean) | Outside options and vetoes (`deal_iff`, `swing_vote`), final offers (`final_offer`, `tie_bound`) and the value of keeping a capability (`retain_iff`, `proposer_invariant`). |
 
 ## Assumptions
 
@@ -76,5 +98,7 @@ The model has two parties, one divisible resource measured in whole units, fixed
 The time model uses finite stock without replenishment. The continuity model distinguishes recurrent supply from a one-time reserve. It assumes the specified flows are physically delivered. It cannot establish whether a source is reliable, who owns a resource, or whether the parties will agree.
 
 The exit model fixes the fallback path independently of the provider's decisions. The service adds a nonnegative flow. Observations include the current fallback. Any future help must be modeled explicitly. The criterion for an adaptive rule concerns logical existence and makes no claim that every such rule can be computed.
+
+The bargaining model treats refusal of a fresh proposal as leaving the outside options in place. It assumes more net output is preferred and restricts proposals to splits meeting both floors. This extra restriction does not follow from Article I alone. A training cost is paid before negotiations and accounted for separately. The model does not settle ownership, breach of contract, or whether withholding existing access counts as deprivation.
 
 [The Coexistence Accord](../README.md) · Original creator **JinYuan Lu** · [License for the text](../LICENSE.md)

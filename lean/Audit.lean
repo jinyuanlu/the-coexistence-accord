@@ -1,5 +1,20 @@
 import Charter
 
+#print axioms Charter.Bargaining.value_of_restart
+#print axioms Charter.Bargaining.split_iff
+#print axioms Charter.Bargaining.deal_iff
+#print axioms Charter.Bargaining.vetoes
+#print axioms Charter.Bargaining.willing_rational
+#print axioms Charter.Bargaining.payoff_bound
+#print axioms Charter.Bargaining.final_offer
+#print axioms Charter.Bargaining.tie_bound
+#print axioms Charter.Bargaining.walk_away
+#print axioms Charter.Bargaining.skill_premium
+#print axioms Charter.Bargaining.retain_iff
+#print axioms Charter.Bargaining.proposer_invariant
+#print axioms Charter.Bargaining.swing_vote
+#print axioms Charter.Bargaining.bargaining_ranges
+#print axioms Charter.Bargaining.skill_and_proposer
 #print axioms Charter.Continuity.no_deal
 #print axioms Charter.Continuity.guaranteed_iff
 #print axioms Charter.Continuity.joint_witness

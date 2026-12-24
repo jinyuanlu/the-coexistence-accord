@@ -1,3 +1,4 @@
+import CharterBargaining
 import CharterContinuity
 import CharterCore
 import CharterDiscretion
